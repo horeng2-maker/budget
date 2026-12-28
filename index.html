@@ -35,9 +35,9 @@ nav button[aria-current=page]{border-color:var(--ink)}
 #out{min-height:44px;padding:4px 12px;font-size:15px}#yr:empty{display:none}
 #msg{padding:14px 0;font-weight:600}
 </style>
-<aside id="side" aria-label="메뉴"><div class="lg">청소년부 재정 장부<small>해성교회</small></div><button data-side="home" class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>입력</p><button data-side="in">들어온 돈</button><button data-side="out">나간 돈</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>예산</p><button data-side="budget">예산 잔액</button><button data-side="plan">예산 고치기</button><button data-side="close">장부 마감</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg>보고서</p><button data-side="month">월별 현황</button><button data-side="year">연간 결산</button><button data-side="rc">영수증</button><div class="ft">관리자로 로그인됨</div></aside>
+<aside id="side" aria-label="메뉴"><div class="lg">청소년부 재정 장부<small>해성교회</small></div><button data-side="home" class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><button class="gh" data-g="entry" aria-expanded="false" aria-controls="gs-entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>입력</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="gs" id="gs-entry"><div><button data-side="in">들어온 돈</button><button data-side="out">나간 돈</button></div></div><button class="gh" data-g="budget" aria-expanded="false" aria-controls="gs-budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg><span>예산</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="gs" id="gs-budget"><div><button data-side="budget">예산 잔액</button><button data-side="plan">예산 고치기</button><button data-side="close">장부 마감</button></div></div><button class="gh" data-g="report" aria-expanded="false" aria-controls="gs-report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg><span>보고서</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="gs" id="gs-report"><div><button data-side="month">월별 현황</button><button data-side="year">연간 결산</button><button data-side="rc">영수증</button></div></div><div class="ft">관리자로 로그인됨</div></aside>
 <header><div class="w"><div class="t"><div class="hl"><button id="bk" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>뒤로</span></button><h1>청소년부 재정 장부</h1><b id="crumb"></b></div><span class="sub"><select id="yr" aria-label="연도"></select> <button id="out" hidden>나가기</button></span></div>
-<nav aria-label="화면"><button data-go="home">처음</button><button data-go="entry">입력</button><button data-go="budget">예산</button><button data-go="report">보고서</button></nav></div></header>
+<nav aria-label="화면"><button data-go="home">처음</button><button data-go="entry">입력</button><button data-go="budget">예산</button><button data-go="report">보고서</button></nav><div id="pop" hidden><div data-for="entry"><button data-side="in">들어온 돈</button><button data-side="out">나간 돈</button></div><div data-for="budget"><button data-side="budget">예산 잔액</button><button data-side="plan">예산 고치기</button><button data-side="close">장부 마감</button></div><div data-for="report"><button data-side="month">월별 현황</button><button data-side="year">연간 결산</button><button data-side="rc">영수증</button></div></div></div></header>
 <style>
 #login{max-width:420px;margin:48px auto}#login .pw{display:flex}#login #pin{flex:1;border-right:0;border-radius:3px 0 0 3px}#login #eye{border-radius:0 3px 3px 0;border-color:var(--sub)}
 #login .go{width:100%}body.locked nav{display:none}#lerr{color:var(--out);font-weight:700;min-height:28px}
@@ -171,8 +171,8 @@ body:not(.locked){padding-left:228px}body:not(.locked) header{position:sticky;to
 body:not(.locked) header .t{align-items:center}body:not(.locked) .w{max-width:1240px;margin:0;padding-inline:28px}
 body:not(.locked) #side{display:flex}#side{position:fixed;inset:0 auto 0 0;width:228px;background:var(--card);border-right:1px solid var(--line);flex-direction:column;padding:0 10px;z-index:6;overflow-y:auto}
 #side .lg{padding:18px 10px 16px;font-weight:700;font-size:17px;line-height:1.35;border-bottom:1px solid var(--line);margin-bottom:10px}#side small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
-#side p,#side .top{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;margin:4px 0 0;font-size:15.5px;font-weight:600;color:var(--ink)}#side svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#side button{border:0;background:none;text-align:left;border-radius:8px!important;flex:none}#side button:not(.top){min-height:36px;padding:0 10px 0 39px;font-size:15px;font-weight:400;color:var(--sub)}
+#side .gh,#side .top{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;margin:4px 0 0;font-size:15.5px;font-weight:600;color:var(--ink)}#side svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#side button{border:0;background:none;text-align:left;border-radius:8px!important;flex:none}#side .gs button{min-height:36px;padding:0 10px 0 39px;font-size:15px;font-weight:400;color:var(--sub)}
 #side button:hover{background:var(--head)}#side button[aria-current=page]{background:#e3efec;color:#1f5e56;font-weight:600}
 #side .ft{margin-top:auto;padding:14px 10px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 .big button{min-height:84px!important}}
@@ -209,6 +209,13 @@ input:not([type=checkbox]):focus,select:focus,#login .pw:focus-within,.pick:has(
 @media(max-width:800px){.rep .phv:not(.yr) td:first-child{white-space:nowrap;overflow-wrap:normal}}
 @media(max-width:600px){header .t>.sub{display:flex;gap:4px;flex:none}header .hl{flex:1 1 auto;overflow:hidden}header h1{overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:374px){header h1{font-size:15.5px!important;letter-spacing:-.05em}#yr,#out{padding-inline:7px!important}}
+#pop{position:fixed;z-index:9;min-width:168px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #0003;padding:6px;animation:pop .14s ease-out}
+#pop button{display:block;width:100%;text-align:left;border:0;background:none;min-height:46px;padding:0 14px;font-size:16px;font-weight:500;border-radius:8px!important}#pop button[aria-current=page]{background:#e3efec;color:#1f5e56;font-weight:600}
+nav button[aria-expanded=true]{color:var(--key)}@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+@media(min-width:901px){#pop{display:none}
+#side .gh,#side .top{width:100%;min-height:42px;text-align:left}#side .gh span{flex:1}#side .gh .ch{width:16px;height:16px;color:var(--sub);transition:transform .18s}#side .gh[aria-expanded=true] .ch{transform:rotate(180deg)}
+.gs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .18s ease-out;flex:none}.gh[aria-expanded=true]+.gs{grid-template-rows:1fr}.gs>div{overflow:hidden;min-height:0}#side .gs button{display:block;width:100%}}
+@media screen and (prefers-color-scheme:dark){#pop{box-shadow:0 8px 28px #0009}#pop button[aria-current=page]{background:#1f3a36;color:#a5ded3}}
 </style>
 <script>
 // 구글 시트 웹 앱 주소 (/exec 로 끝나는 주소)
@@ -274,11 +281,22 @@ addEventListener('popstate',e=>{if(skip){skip--;return}const s=e.state;if(!s||!c
   else if(s.v==='plan'&&!books[s.p]?.closed&&(books[s.p]||books[s.p-1]))openPlan(s.p);else if(s.v==='report'){setRep(s.r);show('report')}else show(s.v==='budget'?'budget':'home');track()});
 $('bk').onclick=()=>{if(cur?.i>0)history.back();else{edit=null;draft=null;show('home')}};
 function mark(){track();const k=view==='home'?'home':view==='entry'?kind:view==='report'?rep:view==='plan'?'plan':closing?'close':'budget';let c='';
-  document.querySelectorAll('[data-side]').forEach(b=>{if(b.dataset.side===k){b.setAttribute('aria-current','page');let p=b;while(p&&p.tagName!=='P'&&!b.classList.contains('top'))p=p.previousElementSibling;c=(p&&p!==b?p.textContent.trim()+' > ':'')+b.textContent.trim()}else b.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-side]').forEach(b=>{if(b.dataset.side===k){b.setAttribute('aria-current','page');const h=b.closest('.gs')?.previousElementSibling;if(b.closest('#side')){c=(h?h.textContent.trim()+' > ':'')+b.textContent.trim();if(k!==lastK)unfold(h?.dataset.g)}}else b.removeAttribute('aria-current')});lastK=k;$('pop').hidden=true;navX();
   $('crumb').textContent=view==='plan'&&draft?.nw?'예산 > '+draft.y+'년 장부 만들기':view==='entry'&&edit?'입력 > 기록 고치기':c}
-$('side').addEventListener('click',e=>{const k=e.target.closest('[data-side]')?.dataset.side;if(!k||!tx||!book)return;if(k==='plan')return openPlan(Y);draft=null;back='home';closing=k==='close';
+let lastK='';
+// 왼쪽 메뉴: 누른 묶음만 펼치고 나머지는 접습니다.
+function unfold(g){document.querySelectorAll('.gh').forEach(h=>{const on=h.dataset.g===g;h.setAttribute('aria-expanded',on);h.nextElementSibling.inert=!on})}
+function navX(){document.querySelectorAll('nav button[data-go]').forEach(b=>{if(b.dataset.go!=='home')b.setAttribute('aria-expanded',!$('pop').hidden&&$('pop').dataset.g===b.dataset.go)})}
+$('side').addEventListener('click',e=>{const h=e.target.closest('.gh');if(h)return unfold(h.getAttribute('aria-expanded')==='true'?'':h.dataset.g);goSide(e)});
+$('pop').addEventListener('click',goSide);
+// 휴대폰: 아래쪽 메뉴를 누르면 세부 메뉴가 뜹니다.
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-go]'),p=$('pop');if(!b||b.dataset.go==='home'||!tx||!book)return;e.stopPropagation();const g=b.dataset.go,open=p.hidden||p.dataset.g!==g;p.dataset.g=g;p.hidden=!open;navX();if(!open)return;
+  p.querySelectorAll('[data-for]').forEach(d=>d.hidden=d.dataset.for!==g);const R=b.getBoundingClientRect(),H=b.closest('nav').getBoundingClientRect(),w=p.offsetWidth,low=H.top>innerHeight/2;p.style.left=Math.max(10,Math.min(innerWidth-w-10,R.left+R.width/2-w/2))+'px';p.style.top=low?'auto':H.bottom+6+'px';p.style.bottom=low?innerHeight-H.top+8+'px':'auto'},true);
+document.addEventListener('click',e=>{if(!$('pop').hidden&&!e.target.closest('#pop,nav')){$('pop').hidden=true;navX()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pop').hidden){$('pop').hidden=true;navX()}});addEventListener('resize',()=>{$('pop').hidden=true;navX()});
+function goSide(e){const k=e.target.closest('[data-side]')?.dataset.side;if(!k||!tx||!book)return;$('pop').hidden=true;navX();if(k==='plan')return openPlan(Y);draft=null;back='home';closing=k==='close';
   if(k==='in'||k==='out')return openForm(k);edit=null;if(k==='month'||k==='year'||k==='rc'){setRep(k);show('report')}else show(k==='home'?'home':'budget');scrollTo(0,0);
-  if(closing){const d=$('closebox').querySelector('details');if(d)d.open=true;$('closebox').classList.remove('hit');void $('closebox').offsetWidth;$('closebox').classList.add('hit')}});
+  if(closing){const d=$('closebox').querySelector('details');if(d)d.open=true;$('closebox').classList.remove('hit');void $('closebox').offsetWidth;$('closebox').classList.add('hit')}}
 function show(v){if(v!=='budget')closing=false;view=v;mark();for(const s of ['home','entry','budget','report','plan'])$('v-'+s).hidden=s!==v||!tx||!book;
   document.querySelectorAll('nav button').forEach(b=>(b.dataset.go===v||v==='plan'&&b.dataset.go==='budget')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 let lf='',lt='',lall=false,ly=0;
