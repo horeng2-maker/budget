@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>청소년부 재정 장부</title>
+<meta name="color-scheme" content="light only">
+<meta name="darkreader-lock">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-title" content="재정 장부">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json">
@@ -178,6 +180,14 @@ body:not(.locked) #side{display:flex}#side{position:fixed;inset:0 auto 0 0;width
 @media print{#side,header,nav{display:none!important}body{padding:0!important}}
 .hl{display:flex;align-items:center;gap:10px;min-width:0}#bk{display:inline-flex;align-items:center;gap:4px;min-height:38px!important;padding:4px 12px 4px 8px;font-size:14px;font-weight:500;color:var(--sub);border-color:var(--line)}#bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){#bk{padding:4px 9px}#bk span{display:none}.hl{gap:8px}header h1{font-size:18px!important;white-space:nowrap}}
+/* focus-fix */
+:root,:root[data-theme]{color-scheme:only light}
+:focus-visible{outline:2px solid #8fc4ba;outline-offset:1px}
+input:not([type=checkbox]):focus,select:focus{outline:0!important;border-color:var(--key)!important;box-shadow:0 0 0 3px #2f7d7326}
+#login .pw{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;align-items:stretch}#login .pw:focus-within{border-color:var(--key);box-shadow:0 0 0 3px #2f7d7326}
+#login #pin,#login #pin:focus{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+#login #eye{border:0!important;border-radius:0!important;background:none;color:var(--key);padding:0 16px;min-height:48px;flex:none}#login #eye:focus-visible{outline-offset:-4px;border-radius:var(--r)!important}
+.pick:focus-within{outline:0!important}.pick:has(:focus-visible){border-color:var(--key)!important;box-shadow:0 0 0 3px #2f7d7326}
 </style>
 <script>
 // 구글 시트 웹 앱 주소 (/exec 로 끝나는 주소)
