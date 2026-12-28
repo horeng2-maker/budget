@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>청소년부 재정 장부</title>
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-title" content="재정 장부">
@@ -128,7 +128,7 @@ dialog{border:0;padding:12px;background:var(--bg);color:var(--ink);max-width:96v
 <dialog id="big"><img alt="영수증 사진"><button id="bigx">닫기</button></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">되돌리기</button></div>
 <footer></footer></main>
-<style>:root,:root[data-theme]{color-scheme:light;--bg:#fff;--page:#f5f7f7;--card:#fff;--ink:#232b2d;--sub:#5f6b6e;--line:#dde4e4;--hair:#ebefef;--head:#f5f8f8;--key:#2f7d73;--warn:#bd5b3c;--in:#2f7d73;--out:#b3593c;--r:9px;--r2:12px;--ir:11px}
+<style>:root,:root[data-theme]{color-scheme:light dark;--bg:#fff;--page:#f5f7f7;--card:#fff;--ink:#232b2d;--sub:#5f6b6e;--line:#dde4e4;--hair:#ebefef;--head:#f5f8f8;--key:#2f7d73;--warn:#bd5b3c;--in:#2f7d73;--out:#b3593c;--r:9px;--r2:12px;--ir:11px}
 .sub,.big small{font-size:14.5px!important}.bal{background:#e3efec!important}.bal b{color:#1f5e56}.bal .sub{color:#4d6662!important}
 .big button{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}.big i{background:#e3efec;color:#2f7d73}.big button:nth-child(2) i{background:#f8ebe4;color:#b3593c}.big button:nth-child(3) i{background:#e9edf3;color:#55698a}
 .kind [aria-pressed=true]{background:#fff!important;color:var(--key)!important;box-shadow:0 1px 3px #0002}
@@ -181,13 +181,27 @@ body:not(.locked) #side{display:flex}#side{position:fixed;inset:0 auto 0 0;width
 .hl{display:flex;align-items:center;gap:10px;min-width:0}#bk{display:inline-flex;align-items:center;gap:4px;min-height:38px!important;padding:4px 12px 4px 8px;font-size:14px;font-weight:500;color:var(--sub);border-color:var(--line)}#bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){#bk{padding:4px 9px}#bk span{display:none}.hl{gap:8px}header h1{font-size:18px!important;white-space:nowrap}}
 /* focus-fix */
-:root,:root[data-theme]{color-scheme:only light}
 :focus-visible{outline:2px solid #8fc4ba;outline-offset:1px}
 input:not([type=checkbox]):focus,select:focus{outline:0!important;border-color:var(--key)!important;box-shadow:0 0 0 3px #2f7d7326}
 #login .pw{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;align-items:stretch}#login .pw:focus-within{border-color:var(--key);box-shadow:0 0 0 3px #2f7d7326}
 #login #pin,#login #pin:focus{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
 #login #eye{border:0!important;border-radius:0!important;background:none;color:var(--key);padding:0 16px;min-height:48px;flex:none}#login #eye:focus-visible{outline-offset:-4px;border-radius:var(--r)!important}
 .pick:focus-within{outline:0!important}.pick:has(:focus-visible){border-color:var(--key)!important;box-shadow:0 0 0 3px #2f7d7326}
+/* dark-mode: 휴대폰·컴퓨터의 화면 모드를 따라갑니다 */
+@media screen and (prefers-color-scheme:dark){
+:root,:root[data-theme]{--bg:#1c2424;--page:#141a1a;--card:#1c2424;--ink:#e6ecea;--sub:#a3b1ae;--line:#334040;--hair:#2a3535;--head:#222c2c;--key:#6fbfb1;--warn:#ec9a7c;--in:#7cc9bb;--out:#ec9a7c}
+.bal{background:#1e3532!important}.bal b{color:#a5ded3!important}.bal .sub{color:#a9c6c0!important}
+.act .go,.tabs .dl{background:#2f7d73!important;color:#fff!important}
+.bar i{background:#4fa596!important}.bar i.x{background:#d9805f!important}
+.big i{background:#1f3a36!important;color:#7cc9bb!important}.big button:nth-child(2) i{background:#40291f!important;color:#ec9a7c!important}.big button:nth-child(3) i{background:#28313f!important;color:#a7b9d6!important}
+.kind [aria-pressed=true]{background:#33413f!important;color:#a5ded3!important}
+.tabs [aria-pressed=true],#side button[aria-current=page]{background:#1f3a36!important;color:#a5ded3!important;border-color:#3a5f58!important}
+.i{background:#1a2a28!important}.o{background:#2d231e!important}.b{background:#232b33!important}
+#toast{background:#33413f!important}
+input:not([type=checkbox]):focus,select:focus,#login .pw:focus-within,.pick:has(:focus-visible){box-shadow:0 0 0 3px #6fbfb133!important}#login #pin:focus{box-shadow:none!important}
+:focus-visible{outline-color:#6fbfb1}::placeholder{color:#7d8c89}
+@keyframes hit{0%,60%{box-shadow:0 0 0 4px #3a5f58}}
+}
 </style>
 <script>
 // 구글 시트 웹 앱 주소 (/exec 로 끝나는 주소)
