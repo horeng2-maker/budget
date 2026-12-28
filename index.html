@@ -34,7 +34,7 @@ nav button[aria-current=page]{border-color:var(--ink)}
 #msg{padding:14px 0;font-weight:600}
 </style>
 <aside id="side" aria-label="메뉴"><div class="lg">청소년부 재정 장부<small>해성교회</small></div><button data-side="home" class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>입력</p><button data-side="in">들어온 돈</button><button data-side="out">나간 돈</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>예산</p><button data-side="budget">예산 잔액</button><button data-side="plan">예산 고치기</button><button data-side="close">장부 마감</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg>보고서</p><button data-side="month">월별 현황</button><button data-side="year">연간 결산</button><button data-side="rc">영수증</button><div class="ft">관리자로 로그인됨</div></aside>
-<header><div class="w"><div class="t"><h1>청소년부 재정 장부</h1><b id="crumb"></b><span class="sub"><select id="yr" aria-label="연도"></select> <button id="out" hidden>나가기</button></span></div>
+<header><div class="w"><div class="t"><div class="hl"><button id="bk" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>뒤로</span></button><h1>청소년부 재정 장부</h1><b id="crumb"></b></div><span class="sub"><select id="yr" aria-label="연도"></select> <button id="out" hidden>나가기</button></span></div>
 <nav aria-label="화면"><button data-go="home">처음</button><button data-go="entry">입력</button><button data-go="budget">예산</button><button data-go="report">보고서</button></nav></div></header>
 <style>
 #login{max-width:420px;margin:48px auto}#login .pw{display:flex}#login #pin{flex:1;border-right:0;border-radius:3px 0 0 3px}#login #eye{border-radius:0 3px 3px 0;border-color:var(--sub)}
@@ -176,6 +176,8 @@ body:not(.locked) #side{display:flex}#side{position:fixed;inset:0 auto 0 0;width
 .big button{min-height:84px!important}}
 .hit{animation:hit 1.6s;border-radius:var(--r2)}@keyframes hit{0%,60%{box-shadow:0 0 0 4px #cfe6e0}}
 @media print{#side,header,nav{display:none!important}body{padding:0!important}}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}#bk{display:inline-flex;align-items:center;gap:4px;min-height:38px!important;padding:4px 12px 4px 8px;font-size:14px;font-weight:500;color:var(--sub);border-color:var(--line)}#bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){#bk{padding:4px 9px}#bk span{display:none}.hl{gap:8px}header h1{font-size:18px!important;white-space:nowrap}}
 </style>
 <script>
 // 구글 시트 웹 앱 주소 (/exec 로 끝나는 주소)
@@ -222,7 +224,25 @@ function monthData(m){
     ci:sum(items('in').filter(i=>!i.carry),base)+S(pre,'in')+S(cur,'in'),co:sum(items('out'),base)+S(pre,'out')+S(cur,'out')}}
 
 let closing=false;
-function mark(){const k=view==='home'?'home':view==='entry'?kind:view==='report'?rep:view==='plan'?'plan':closing?'close':'budget';let c='';
+// 뒤로가기: 화면이 바뀔 때마다 브라우저 방문 기록에 남깁니다.
+let cur=null,due=false,popping=false,skip=0,snap='';const seen=[];
+const state=()=>({v:view,k:view==='entry'?kind:'',e:view==='entry'?edit:null,r:view==='report'?rep:'',c:view==='budget'&&closing,p:view==='plan'&&draft?draft.y:0});
+const keyOf=s=>s&&[s.v,s.e||'',s.r,s.c?1:'',s.p||''].join('|');
+const taking=()=>view==='entry'?JSON.stringify([['f-date','f-item','f-memo','f-amt'].map(i=>$(i).value),$('f-rc').checked,$('f-adv').checked,files.map(f=>f.id||'new')]):view==='plan'&&draft?JSON.stringify(draft.items):'';
+function track(){if(due)return;due=true;queueMicrotask(()=>{due=false;const pop=popping;popping=false;if(!tx||!book||document.body.classList.contains('locked'))return;const s=state();$('bk').hidden=view==='home';
+  if(!cur||pop||keyOf(s)===keyOf(cur)){s.i=pop||!cur?(history.state?.i||0):cur.i;history.replaceState(s,'')}
+  else if(cur.v==='entry'||cur.v==='plan'){if(cur.i>0&&seen[cur.i-1]===keyOf(s)){s.i=cur.i-1;cur=s;skip++;history.back();return}s.i=cur.i;history.replaceState(s,'')}
+  else{s.i=cur.i+1;history.pushState(s,'')}
+  cur=s;seen[s.i]=keyOf(s)})}
+addEventListener('popstate',e=>{if(skip){skip--;return}const s=e.state;if(!s||!cur||!tx||!book||document.body.classList.contains('locked'))return;
+  const stay=()=>{const n=cur.i-(s.i||0);if(n){skip++;history.go(n)}};
+  if($('big').open){$('big').close();return stay()}
+  if(busy||(view==='entry'||view==='plan')&&!book.closed&&taking()!==snap&&!confirm('적던 내용이 저장되지 않고 사라집니다. 뒤로 갈까요?'))return stay();
+  popping=true;draft=null;edit=null;back='home';closing=!!s.c;
+  if(s.v==='entry'){const t=s.e&&tx.find(x=>x.id===s.e&&!x.del);if(s.e&&!t)show('home');else{if(t&&+t.d.slice(0,4)!==Y){pick(t.d.slice(0,4));render()}if(book.closed&&!t)show('home');else openForm(s.k,t)}}
+  else if(s.v==='plan'&&!books[s.p]?.closed&&(books[s.p]||books[s.p-1]))openPlan(s.p);else if(s.v==='report'){setRep(s.r);show('report')}else show(s.v==='budget'?'budget':'home');track()});
+$('bk').onclick=()=>{if(cur?.i>0)history.back();else{edit=null;draft=null;show('home')}};
+function mark(){track();const k=view==='home'?'home':view==='entry'?kind:view==='report'?rep:view==='plan'?'plan':closing?'close':'budget';let c='';
   document.querySelectorAll('[data-side]').forEach(b=>{if(b.dataset.side===k){b.setAttribute('aria-current','page');let p=b;while(p&&p.tagName!=='P'&&!b.classList.contains('top'))p=p.previousElementSibling;c=(p&&p!==b?p.textContent.trim()+' > ':'')+b.textContent.trim()}else b.removeAttribute('aria-current')});
   $('crumb').textContent=view==='plan'&&draft?.nw?'예산 > '+draft.y+'년 장부 만들기':view==='entry'&&edit?'입력 > 기록 고치기':c}
 $('side').addEventListener('click',e=>{const k=e.target.closest('[data-side]')?.dataset.side;if(!k||!tx||!book)return;if(k==='plan')return openPlan(Y);draft=null;back='home';closing=k==='close';
@@ -282,7 +302,7 @@ $('bigx').onclick=()=>$('big').close();$('big').addEventListener('click',e=>{if(
 const upErr=e=>e?.msg?e.msg:e?.code==='unsupported_type'?'이 파일은 올릴 수 없습니다. 사진으로 찍어 붙여 주세요.':e?.code==='quota_or_state'?'사진 저장 공간이 가득 찼습니다.':e?.code==='too_large'?'파일이 너무 큽니다. 사진으로 찍어 붙여 주세요.':'영수증을 올리지 못했습니다. 인터넷 연결을 확인하고 다시 저장해 주세요.';
 function openForm(k,t){if(book.closed&&!t)return toast(Y+'년 장부는 마감되었습니다. 맨 위에서 연도를 바꿔 주세요.');newId=nid();opened=JSON.stringify(t||null);files=(t?.imgs||[]).map(id=>({id}));$('picmsg').textContent='';$('pickers').hidden=!store||!!book.closed;drawPics();edit=t?.id||null;setKind(t?.k||k);$('f-title').textContent=t?'기록 고치기':'새로 적기';$('f-date').min=book.from;$('f-date').max=book.to;$('f-date').value=t?.d||today();$('f-item').value=t?.item||'';$('f-memo').value=t?.memo||'';$('f-amt').value=t?won(Math.abs(t.amt)):'';$('f-rc').checked=!!t?.rc;$('f-adv').checked=!!t?.adv;$('f-adv').disabled=t?.adv==='done';$('cancel').hidden=!t;$('del').hidden=!t||!!book.closed;$('save').hidden=!!book.closed;$('cancel').textContent=book.closed?'돌아가기':'고치지 않기';if(book.closed)$('f-title').textContent='마감된 기록';$('err').textContent='';
   $('hist').innerHTML=t?.hist?.length?'<h2>고친 이력</h2>'+t.hist.map(h=>`<p class="sub">${esc(new Date(h.at).toLocaleString('ko-KR'))} · ${esc(h.by||'이름 없음')} · ${esc(h.act)}</p>`).join(''):'';
-  hints();show('entry');scrollTo(0,0)}
+  hints();show('entry');snap=taking();scrollTo(0,0)}
 function toast(m,fn){$('toast').firstChild.textContent=m;undoFn=fn;$('undo').hidden=!fn;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,9000)}
 const fail=e=>e?.msg?e.msg:e?.code==='invalid_argument'?'저장하지 못했습니다.':e?.code==='quota_exceeded'?'저장 공간이 가득 찼습니다.':'저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';
 const by=()=>$('f-by').value.trim(),strip=({id,...r})=>r;
@@ -322,7 +342,7 @@ $('f-amt').addEventListener('input',e=>{comma(e);hints()});$('adv').addEventList
 $('t-month').onclick=()=>setRep('month');$('t-year').onclick=()=>setRep('year');$('t-rc').onclick=()=>setRep('rc');$('r-m').onchange=renderRep;
 
 const refs=id=>tx.some(t=>t.item===id&&t.d.startsWith(draft.y+'-'));
-function openPlan(y){if(books[y]?.closed)return toast(y+'년 장부는 마감되었습니다.');const nw=!books[y],src=books[nw?y-1:y];draft={y,nw,was:JSON.stringify(books[y]||null),items:src.items.map(i=>nw?{id:i.id,k:i.k,name:i.name,budget:i.budget,base:0,...(i.carry?{carry:true}:{})}:{...i})};drawPlan();$('p-by').value=$('f-by').value;$('p-err').textContent='';show('plan');scrollTo(0,0)}
+function openPlan(y){if(books[y]?.closed)return toast(y+'년 장부는 마감되었습니다.');const nw=!books[y],src=books[nw?y-1:y];draft={y,nw,was:JSON.stringify(books[y]||null),items:src.items.map(i=>nw?{id:i.id,k:i.k,name:i.name,budget:i.budget,base:0,...(i.carry?{carry:true}:{})}:{...i})};drawPlan();$('p-by').value=$('f-by').value;$('p-err').textContent='';show('plan');snap=taking();scrollTo(0,0)}
 function drawPlan(){const{y,nw}=draft,ry=nw?y-1:y;$('p-title').textContent=nw?y+'년 장부 만들기':y+'년 예산 고치기';$('p-sub').textContent=nw?`${y-1}년 항목과 예산을 그대로 가져왔습니다. 이름과 금액을 고치고, 안 쓰는 항목은 빼 주세요. 저장한 뒤에도 고칠 수 있습니다.`:'기록이 있는 항목은 뺄 수 없습니다. 이름을 바꾸면 이미 적은 기록에도 새 이름으로 나옵니다.';
   const ref=i=>{const o=books[ry]?.items.find(x=>x.id===i.id);return o?won(baseOf(ry,o)+sum(liveOf(ry).filter(t=>t.item===i.id),t=>t.amt)):'-'};
   for(const k of ['in','out'])$('p-'+k).innerHTML=`<h2>${k==='in'?'수입':'지출'}</h2><table><thead><tr><th>항목</th><th class="n">${ry}년 ${k==='in'?'수입':'지출'}</th><th class="n">${y}년 예산</th><th><span class="sub">빼기</span></th></tr></thead><tbody>${draft.items.filter(i=>i.k===k).map(i=>i.carry?`<tr><td>${esc(i.name)}</td><td class="n">${ref(i)}</td><td class="n">${won(planCarry())}<div class="sub">자동</div></td><td></td></tr>`:`<tr data-p="${esc(i.id)}"><td><input class="nm" maxlength="30" aria-label="항목 이름" value="${esc(i.name)}"></td><td class="n">${ref(i)}</td><td><input class="amt" inputmode="numeric" aria-label="${esc(i.name)} 예산" value="${won(i.budget)}"></td><td class="c">${refs(i.id)||i.base?'':'<button type="button" data-rm>빼기</button>'}</td></tr>`).join('')}</tbody></table>`;
