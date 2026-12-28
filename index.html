@@ -33,7 +33,8 @@ nav button[aria-current=page]{border-color:var(--ink)}
 #out{min-height:44px;padding:4px 12px;font-size:15px}#yr:empty{display:none}
 #msg{padding:14px 0;font-weight:600}
 </style>
-<header><div class="w"><div class="t"><h1>청소년부 재정 장부</h1><span class="sub"><select id="yr" aria-label="연도"></select> <button id="out" hidden>나가기</button></span></div>
+<aside id="side" aria-label="메뉴"><div class="lg">청소년부 재정 장부<small>해성교회</small></div><button data-side="home" class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>입력</p><button data-side="in">들어온 돈</button><button data-side="out">나간 돈</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>예산</p><button data-side="budget">예산 잔액</button><button data-side="plan">예산 고치기</button><button data-side="close">장부 마감</button><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg>보고서</p><button data-side="month">월별 현황</button><button data-side="year">연간 결산</button><button data-side="rc">영수증</button><div class="ft">관리자로 로그인됨</div></aside>
+<header><div class="w"><div class="t"><h1>청소년부 재정 장부</h1><b id="crumb"></b><span class="sub"><select id="yr" aria-label="연도"></select> <button id="out" hidden>나가기</button></span></div>
 <nav aria-label="화면"><button data-go="home">처음</button><button data-go="entry">입력</button><button data-go="budget">예산</button><button data-go="report">보고서</button></nav></div></header>
 <style>
 #login{max-width:420px;margin:48px auto}#login .pw{display:flex}#login #pin{flex:1;border-right:0;border-radius:3px 0 0 3px}#login #eye{border-radius:0 3px 3px 0;border-color:var(--sub)}
@@ -58,7 +59,7 @@ nav button[aria-current=page]{border-color:var(--ink)}
 <div class="big"><button data-new="in"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v13M6 11l6 6 6-6M5 21h14"/></svg></i><span>들어온 돈<small>헌금, 회비, 찬조 적기</small></span></button><button data-new="out"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 17V4M6 10l6-6 6 6M5 21h14"/></svg></i><span>나간 돈<small>간식, 행사, 비품 적기</small></span></button><button data-go="report"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg></i><span>보고서<small>월별 현황, 연간 결산</small></span></button></div>
 <div id="nextbox" class="next" hidden><p></p><button data-plan="next"></button></div>
 <div id="advbox"><h2>정산이 남은 가지출</h2><p class="sub">먼저 내준 돈입니다. 실제 쓴 금액을 적으면 차액이 장부에 자동으로 들어갑니다.</p><div id="adv" class="settle"></div></div>
-<h2>최근 기록</h2><p class="sub">내용을 누르면 고칠 수 있습니다.</p><div id="recent"></div>
+<div class="lh"><h2 id="l-t">최근 기록</h2><div class="pf"><select id="l-y" aria-label="볼 연도"></select><select id="l-m1" aria-label="볼 월"></select><select id="l-m2" aria-label="끝나는 월" hidden></select></div></div><p class="sub" id="l-s" aria-live="polite"></p><div id="recent"></div>
 </section>
 
 <style>
@@ -160,6 +161,21 @@ label.ck{display:flex!important}.ck input{margin:0}
 #gap .act button:not(.go),#cancel,#del{border-color:var(--line)}#toast{background:#2b3a3a!important;color:#fff!important;border-radius:var(--r2);font-size:15px}#toast button{min-height:40px;font-size:15px}
 dialog{border-radius:var(--r2)}.ph>button,.shots button{border-color:var(--line)}#r-rc .link,#recent .link{min-height:32px!important}#r-year th[rowspan]{border-right:1px solid var(--hair)!important}
 #recent tr[data-id]:hover{background:var(--head)!important}button:disabled{opacity:.6}
+.lh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:32px 0 6px}.lh h2{margin:0}.pf{display:flex;gap:6px;flex-wrap:wrap}.pf select{min-height:44px;padding:6px 8px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+#l-more{border-color:var(--line);color:var(--sub);font-size:15px}
+#side,#crumb{display:none}
+@media(min-width:901px){
+body:not(.locked){padding-left:228px}body:not(.locked) header{position:sticky;top:0;z-index:4;padding:12px 0!important}body:not(.locked) header nav,body:not(.locked) header h1{display:none}body:not(.locked) #crumb{display:block;font-size:18px}
+body:not(.locked) header .t{align-items:center}body:not(.locked) .w{max-width:1240px;margin:0;padding-inline:28px}
+body:not(.locked) #side{display:flex}#side{position:fixed;inset:0 auto 0 0;width:228px;background:var(--card);border-right:1px solid var(--line);flex-direction:column;padding:0 10px;z-index:6;overflow-y:auto}
+#side .lg{padding:18px 10px 16px;font-weight:700;font-size:17px;line-height:1.35;border-bottom:1px solid var(--line);margin-bottom:10px}#side small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+#side p,#side .top{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;margin:4px 0 0;font-size:15.5px;font-weight:600;color:var(--ink)}#side svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#side button{border:0;background:none;text-align:left;border-radius:8px!important;flex:none}#side button:not(.top){min-height:36px;padding:0 10px 0 39px;font-size:15px;font-weight:400;color:var(--sub)}
+#side button:hover{background:var(--head)}#side button[aria-current=page]{background:#e3efec;color:#1f5e56;font-weight:600}
+#side .ft{margin-top:auto;padding:14px 10px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.big button{min-height:84px!important}}
+.hit{animation:hit 1.6s;border-radius:var(--r2)}@keyframes hit{0%,60%{box-shadow:0 0 0 4px #cfe6e0}}
+@media print{#side,header,nav{display:none!important}body{padding:0!important}}
 </style>
 <script>
 // 구글 시트 웹 앱 주소 (/exec 로 끝나는 주소)
@@ -205,8 +221,27 @@ function monthData(m){
   return{carry,rows,bal,si:S(cur,'in'),so:S(cur,'out'),
     ci:sum(items('in').filter(i=>!i.carry),base)+S(pre,'in')+S(cur,'in'),co:sum(items('out'),base)+S(pre,'out')+S(cur,'out')}}
 
-function show(v){view=v;for(const s of ['home','entry','budget','report','plan'])$('v-'+s).hidden=s!==v||!tx||!book;
+let closing=false;
+function mark(){const k=view==='home'?'home':view==='entry'?kind:view==='report'?rep:view==='plan'?'plan':closing?'close':'budget';let c='';
+  document.querySelectorAll('[data-side]').forEach(b=>{if(b.dataset.side===k){b.setAttribute('aria-current','page');let p=b;while(p&&p.tagName!=='P'&&!b.classList.contains('top'))p=p.previousElementSibling;c=(p&&p!==b?p.textContent.trim()+' > ':'')+b.textContent.trim()}else b.removeAttribute('aria-current')});
+  $('crumb').textContent=view==='plan'&&draft?.nw?'예산 > '+draft.y+'년 장부 만들기':view==='entry'&&edit?'입력 > 기록 고치기':c}
+$('side').addEventListener('click',e=>{const k=e.target.closest('[data-side]')?.dataset.side;if(!k||!tx||!book)return;if(k==='plan')return openPlan(Y);draft=null;back='home';closing=k==='close';
+  if(k==='in'||k==='out')return openForm(k);edit=null;if(k==='month'||k==='year'||k==='rc'){setRep(k);show('report')}else show(k==='home'?'home':'budget');scrollTo(0,0);
+  if(closing){const d=$('closebox').querySelector('details');if(d)d.open=true;$('closebox').classList.remove('hit');void $('closebox').offsetWidth;$('closebox').classList.add('hit')}});
+function show(v){if(v!=='budget')closing=false;view=v;mark();for(const s of ['home','entry','budget','report','plan'])$('v-'+s).hidden=s!==v||!tx||!book;
   document.querySelectorAll('nav button').forEach(b=>(b.dataset.go===v||v==='plan'&&b.dataset.go==='budget')?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+let lf='',lt='',lall=false,ly=0;
+function period(){if(ly!==Y){ly=Y;lf=lt='';lall=false}
+  const ms=[];for(let i=+book.from.slice(5,7);i<=+book.to.slice(5,7);i++)ms.push(i);const n=v=>+v.slice(5),k=i=>Y+'-'+String(i).padStart(2,'0');
+  $('l-y').innerHTML=Object.keys(books).map(y=>`<option value="${y}">${y}년</option>`).join('');$('l-y').value=Y;
+  $('l-m1').innerHTML='<option value="">전체 월</option>'+ms.map(i=>`<option value="${k(i)}">${i}월</option>`).join('');$('l-m1').value=lf;
+  $('l-m2').innerHTML=lf?`<option value="${lf}">한 달만</option>`+ms.filter(i=>i>n(lf)).map(i=>`<option value="${k(i)}">~ ${i}월까지</option>`).join(''):'';$('l-m2').value=lt;$('l-m2').hidden=!lf||$('l-m2').options.length<2;
+  const list=live().filter(t=>!lf||t.d.slice(0,7)>=lf&&t.d.slice(0,7)<=lt).reverse(),shown=lf||lall?list:list.slice(0,12),S=x=>won(sum(list.filter(t=>t.k===x),t=>t.amt));
+  $('l-t').textContent=lf?(lf===lt?n(lf)+'월':n(lf)+'~'+n(lt)+'월')+' 기록':lall?'전체 기록':'최근 기록';
+  $('l-s').textContent=list.length?`${list.length}건 · 수입 ${S('in')}원 · 지출 ${S('out')}원. 내용을 누르면 고칠 수 있습니다.`:'';return{list,shown}}
+$('l-m1').onchange=e=>{lf=lt=e.target.value;lall=false;render()};$('l-m2').onchange=e=>{lt=e.target.value;render()};
+$('l-y').onchange=e=>{$('yr').value=e.target.value;$('yr').onchange({target:$('yr')})};
+$('recent').addEventListener('click',e=>{if(e.target.id==='l-more'){lall=true;render()}});
 function render(){if(!tx||!book)return;$('msg').hidden=true;
   $('yr').innerHTML=Object.keys(books).map(y=>`<option value="${y}">${y}년</option>`).join('');$('yr').value=Y;
   const no=!books[Y+1],soon=no&&new Date()>=new Date(Y,10,1);$('nextbox').hidden=!soon;$('mk').hidden=!no;$('mk').textContent=document.querySelector('#nextbox button').textContent=(Y+1)+'년 장부 만들기';document.querySelector('#nextbox p').textContent=`${Y}년에 남은 돈이 ${Y+1}년 이월금으로 자동으로 넘어갑니다.`;$('guess').hidden=Y!==2026;
@@ -214,11 +249,12 @@ function render(){if(!tx||!book)return;$('msg').hidden=true;
   const ti=total('in'),to=total('out');$('bal').textContent=won(ti-to)+'원';$('asof').textContent=(lastDay()?dot(lastDay())+' 기록까지 · ':'')+'올해 수입 '+won(ti)+' / 지출 '+won(to);
   const adv=live().filter(t=>t.adv==='open');$('advbox').hidden=!adv.length;
   if(!$('adv').contains(document.activeElement)||document.activeElement.tagName!=='INPUT')$('adv').innerHTML=adv.map(t=>`<div class="f" style="border-top:1px solid var(--line);padding-top:12px"><label for="s-${esc(t.id)}">${dot(t.d)} ${esc(t.memo)} · 내준 돈 ${won(t.amt)}원</label><div class="act"><input id="s-${esc(t.id)}" inputmode="numeric" placeholder="실제 쓴 금액" style="flex:1 1 160px;width:auto"><button data-settle="${esc(t.id)}">정산 완료</button></div></div>`).join('');
-  $('recent').innerHTML=live().length?`<table><thead><tr><th>날짜</th><th>내용</th><th class="n">금액</th></tr></thead><tbody>${live().reverse().slice(0,12).map(t=>`<tr data-id="${esc(t.id)}"><td class="n" style="text-align:left">${dot(t.d).slice(3)}</td><td><button class="link">${esc(t.memo)}</button><div class="sub">${esc(item(t.item)?.name)}${t.imgs?.length?' · 영수증 '+t.imgs.length+'장':noRc(t)?' · 영수증 없음':''}</div></td><td class="n" style="color:var(--${t.k==='in'?'in':'out'})">${t.k==='in'?'+':(t.amt<0?'+':'-')}${won(Math.abs(t.amt))}</td></tr>`).join('')}</tbody></table>`:'<p>아직 기록이 없습니다. 위에서 "들어온 돈"이나 "나간 돈"을 눌러 첫 기록을 적어 주세요.</p>';
+  const{list,shown}=period();
+  $('recent').innerHTML=list.length?`<table><thead><tr><th>날짜</th><th>내용</th><th class="n">금액</th></tr></thead><tbody>${shown.map(t=>`<tr data-id="${esc(t.id)}"><td class="n" style="text-align:left">${dot(t.d).slice(3)}</td><td><button class="link">${esc(t.memo)}</button><div class="sub">${esc(item(t.item)?.name)}${t.imgs?.length?' · 영수증 '+t.imgs.length+'장':noRc(t)?' · 영수증 없음':''}</div></td><td class="n" style="color:var(--${t.k==='in'?'in':'out'})">${t.k==='in'?'+':(t.amt<0?'+':'-')}${won(Math.abs(t.amt))}</td></tr>`).join('')}</tbody></table>${shown.length<list.length?`<button id="l-more" style="width:100%;margin-top:10px">${list.length}건 모두 보기</button>`:''}`:lf?'<p>이 기간에는 기록이 없습니다.</p>':'<p>아직 기록이 없습니다. 위에서 "들어온 돈"이나 "나간 돈"을 눌러 첫 기록을 적어 주세요.</p>';
   $('budget').innerHTML=`<table><thead><tr><th>항목</th><th class="n">예산</th><th class="n">쓴 돈</th><th class="n">남은 예산</th></tr></thead><tbody>${items('out').map(i=>{const u=used(i.id),l=bud(i)-u;return`<tr><td>${esc(i.name)}<div class="bar"><i class="${l<0?'x':''}" style="width:${bud(i)?Math.max(0,Math.min(100,u/bud(i)*100)):u>0?100:0}%"></i></div></td><td class="n">${won(bud(i))}</td><td class="n">${won(u)}</td><td class="n ${l<0?'over':''}">${l<0?'초과 '+won(-l):won(l)}</td></tr>`}).join('')}<tr class="tot"><td>합계</td><td class="n">${won(sum(items('out'),bud))}</td><td class="n">${won(to)}</td><td class="n">${won(sum(items('out'),bud)-to)}</td></tr></tbody></table>`;
   renderRep();fillItems();hints()}
 function monthOpts(){const v=$('r-m').value,ms=[];for(let i=+book.from.slice(5,7);i<=+book.to.slice(5,7);i++)ms.push(Y+'-'+String(i).padStart(2,'0'));$('r-m').innerHTML=(rep==='rc'?'<option value="all">전체</option>':'')+ms.map(m=>`<option value="${m}">${+m.slice(5)}월${rep==='year'?'까지':''}</option>`).join('');$('r-m').value=ms.includes(v)||v==='all'&&rep==='rc'?v:(lastDay()||today()).slice(0,7)}
-const setRep=x=>{rep=x;monthOpts();renderRep();$('dlmsg').textContent=''};
+const setRep=x=>{rep=x;monthOpts();renderRep();$('dlmsg').textContent='';mark()};
 const needRc=t=>t.k==='out'&&t.amt>0,noRc=t=>needRc(t)&&!t.imgs?.length&&!t.rc;
 const outs=m=>live().filter(t=>needRc(t)&&(m==='all'||t.d.startsWith(m)));
 const pdfId=x=>x.startsWith('pdf:'),rid=x=>esc(x);
@@ -235,7 +271,7 @@ function renderYear(){
   $('r-year').innerHTML=`<h2>${Y}년 청소년부 결산</h2><p class="d">${lastDay()?dot(lastDay())+' 현재':''}</p><div class="scroll"><table><thead><tr><th class="c">구분</th><th>항목</th><th class="n">예산</th><th class="n">결산</th><th class="n">잔액</th></tr></thead><tbody>${part('in','수입','i')}${part('out','지출','o')}<tr class="tot"><td colspan="3" class="b">최종 잔액</td><td class="n b">${won(total('in')-total('out'))}</td><td class="b"></td></tr></tbody></table></div>`}
 
 function fillItems(){const s=$('f-item'),v=s.value;s.innerHTML='<option value="">항목을 고르세요</option>'+items(kind).filter(i=>!i.carry).map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('');s.value=v;if(s.selectedIndex<0)s.value=''}
-function setKind(k){kind=k;document.querySelectorAll('.kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('outonly').hidden=k!=='out';if(book)fillItems()}
+function setKind(k){kind=k;document.querySelectorAll('.kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('outonly').hidden=k!=='out';mark();if(book)fillItems()}
 function hints(){const a=num($('f-amt').value),id=$('f-item').value,h=$('left');$('read').textContent=a?kor(a):'';h.textContent='';h.className='hint';
   if(kind==='out'&&id&&tx){const l=item(id).budget-used(id,edit),r=l-(edit&&edit&&tx.find(t=>t.id===edit)?.amt<0?-a:a);h.textContent=(l<0?'이미 예산을 '+won(-l)+'원 넘었습니다.':'남은 예산 '+won(l)+'원')+(a?r<0?' 저장하면 '+won(-r)+'원 초과입니다.':' → 저장하면 '+won(r)+'원':'');if(r<0)h.className='hint over'}}
 function drawPics(){$('pics').innerHTML=files.map((f,i)=>`<div class="ph">${f.id&&!f.url?shot(f.id):f.pdf?'<button type="button">PDF</button>':`<button type="button" data-big="${esc(f.url)}"><img src="${esc(f.url)}" alt="붙인 영수증 크게 보기"></button>`}${book.closed?'':`<button type="button" class="rm" data-pic="${i}">빼기</button>`}</div>`).join('');hydrate($('pics'))}
